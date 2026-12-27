@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Syntax check
+        run: python -m py_compile winvitals.py
+      - name: Run read-only audit
+        run: python winvitals.py --top 5 --json report.json
+      - name: Verify JSON report
+        shell: python
+        run: |
+          import json
+          with open("report.json", encoding="utf-8") as f:
+              data = json.load(f)
+          assert "score" in data and "findings" in data
+          print("report OK:", data["score"], data["label"])

@@ -1,5 +1,10 @@
 # WinVitals
 
+[![CI](https://github.com/priyanshkk/winvitals/actions/workflows/ci.yml/badge.svg)](https://github.com/priyanshkk/winvitals/actions/workflows/ci.yml)
+![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue)
+![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D4)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 **Windows PC health audit & speed report CLI** — read-only, no admin needed, fast.
 
 WinVitals scans your Windows machine and gives a clear health report: CPU/RAM pressure, disk space, startup bloat, heavy processes, temp/cache size, and actionable fix suggestions. Safe by default (report-only).
@@ -7,7 +12,8 @@ WinVitals scans your Windows machine and gives a clear health report: CPU/RAM pr
 ## Why
 - PC slow? Get a clear reason in seconds.
 - No shady "optimizer" tweaks — read-only audit with transparent suggestions.
-- Single-file Python script, works on stock Windows.
+- Single-file Python script, zero third-party dependencies, works on stock Windows.
+- Windows-only batch launcher (`winvitals.bat`) — double-click, no command typing needed.
 
 ## Features
 - System snapshot (OS, uptime, CPU, RAM, disks)
@@ -30,7 +36,11 @@ python winvitals.py
 python winvitals.py                 # human report
 python winvitals.py --json out.json # also save JSON
 python winvitals.py --top 15        # show top 15 processes
+winvitals.bat                       # double-click / no terminal setup
 ```
+
+**Requirements:** Windows 10/11, Python 3.8+ on PATH (stdlib only — no `pip install`).
+**CI:** GitHub Actions runs a syntax check and a full read-only audit on `windows-latest` for every push and PR.
 
 ## Example output
 ```text
